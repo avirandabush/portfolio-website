@@ -1,6 +1,9 @@
 .mobile-cell-container {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    box-sizing: border-box;
+    min-width: 0;
     border-radius: 16px;
     padding: 12px;
     color: var(--light);
@@ -10,14 +13,19 @@
 }
 
 .mobile-project-header {
-    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
 }
 
 .mobile-project-header h3 {
     margin: 0;
-    margin-bottom: 8px;
+    min-width: 0;
     font-size: 18px;
     font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 .mobile-date-string {
@@ -32,27 +40,34 @@
 }
 
 .mobile-cell-body {
-    margin-bottom: 4px;
+    display: grid;
+    grid-template-columns: minmax(76px, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: 12px;
     line-height: 1.3;
 }
 
 .mobile-device-frame {
-    float: left;
-    width: 45%;
-    margin: 0 12px 12px 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
     border: 6px solid var(--dark);
     overflow: hidden;
     aspect-ratio: 9 / 19.5;
 }
 
 .mobile-device-frame.desktop {
-    float: none;
-    display: block;
-    width: 90%;
-    margin: 0 auto 12px;
     border: 2px solid var(--dark);
     border-radius: 6px;
     aspect-ratio: 19.5 / 9;
+}
+
+.mobile-cell-container.desktop .mobile-cell-body {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.mobile-cell-container.desktop .mobile-device-frame {
+    width: 100%;
 }
 
 .mobile-device-frame.ios {
@@ -70,6 +85,8 @@
 }
 
 .mobile-project-description {
+    min-width: 0;
+    margin: 0;
     text-align: left;
     font-size: 14px;
     color: var(--light);
@@ -79,9 +96,9 @@
 }
 
 .mobile-cell-footer {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
 }
 
 .mobile-tags {
@@ -101,6 +118,23 @@
 
 .mobile-actions {
     display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 360px) {
+    .mobile-cell-container {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .mobile-cell-body {
+        grid-template-columns: minmax(68px, 0.7fr) minmax(0, 1.3fr);
+        gap: 8px;
+    }
+
+    .mobile-project-description {
+        font-size: 13px;
+        padding: 5px;
+    }
 }

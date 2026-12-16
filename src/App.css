@@ -110,3 +110,8 @@ body {
   min-height: 0;
   height: auto;
 }
+
+.container.mobile > .content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

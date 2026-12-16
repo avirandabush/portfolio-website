@@ -17,7 +17,7 @@ type ProjectsMobileCellProps = {
 const ProjectsMobileCell = ({ project }: ProjectsMobileCellProps) => {
 
     return (
-        <div className="mobile-cell-container">
+        <article className={`mobile-cell-container ${project.type}`}>
             <div className="mobile-project-header">
                 <h3>{project.name}</h3>
                 <p className="mobile-date-string">
@@ -58,7 +58,7 @@ const ProjectsMobileCell = ({ project }: ProjectsMobileCellProps) => {
                     )}
                 </div>
             </div>
-        </div>
+        </article>
     )
 }
 
