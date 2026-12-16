@@ -1,5 +1,5 @@
 import "./App.css"
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { Screen } from "./types/Screen"
 import { useDevice } from "./context/DeviceContext"
 import Loader from "./components/shared/Loader"
@@ -7,12 +7,13 @@ import TopContactBar from "./components/desktop/contactBar/TopContactBar"
 import AppsDock from "./components/desktop/appsDock/AppsDock"
 import ContactDock from "./components/mobile/contactDock/ContactDock"
 import TopMobileBar from "./components/mobile/TopMobileBar/TopMobileBar"
-import HomeScreen from "./layouts/HomeScreen"
-import AboutScreen from "./layouts/AboutScreen"
-import IosProjectsScreen from "./layouts/IosProjectsScreen"
-import AndroidProjectsScreen from "./layouts/AndroidProjectsScreen"
-import ReactProjectsScreen from "./layouts/ReactProjectsScreen"
-import OtherProjectsScreen from "./layouts/OtherProjectsScreen"
+
+const HomeScreen = lazy(() => import("./layouts/HomeScreen"))
+const AboutScreen = lazy(() => import("./layouts/AboutScreen"))
+const IosProjectsScreen = lazy(() => import("./layouts/IosProjectsScreen"))
+const AndroidProjectsScreen = lazy(() => import("./layouts/AndroidProjectsScreen"))
+const ReactProjectsScreen = lazy(() => import("./layouts/ReactProjectsScreen"))
+const OtherProjectsScreen = lazy(() => import("./layouts/OtherProjectsScreen"))
 
 function App() {
   const [activeScreen, setActiveScreen] = useState<Screen>(Screen.Home);
@@ -47,12 +48,14 @@ function App() {
             {TopBar}
 
             <div className="content">
-              {activeScreen === Screen.Home && <HomeScreen />}
-              {activeScreen === Screen.About && <AboutScreen onClose={() => setActiveScreen(Screen.Home)} />}
-              {activeScreen === Screen.iOS && <IosProjectsScreen />}
-              {activeScreen === Screen.Android && <AndroidProjectsScreen />}
-              {activeScreen === Screen.React && <ReactProjectsScreen />}
-              {activeScreen === Screen.Other && <OtherProjectsScreen />}
+              <Suspense fallback={<div className="splash-container"><Loader /></div>}>
+                {activeScreen === Screen.Home && <HomeScreen />}
+                {activeScreen === Screen.About && <AboutScreen onClose={() => setActiveScreen(Screen.Home)} />}
+                {activeScreen === Screen.iOS && <IosProjectsScreen />}
+                {activeScreen === Screen.Android && <AndroidProjectsScreen />}
+                {activeScreen === Screen.React && <ReactProjectsScreen />}
+                {activeScreen === Screen.Other && <OtherProjectsScreen />}
+              </Suspense>
             </div>
 
             {BottomBar}
