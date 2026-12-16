@@ -1,9 +1,31 @@
 .contact-dock {
   display: flex;
   justify-content: center;
-  align-items: center; 
-  gap: 16px;
-  padding: 12px;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: clamp(8px, 3vw, 16px);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--secondary);
+}
+
+.contact-dock .dock-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+
+@media (max-height: 620px) {
+  .contact-dock {
+    gap: 10px;
+    padding: 6px;
+  }
+
+  .contact-dock .dock-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
 }

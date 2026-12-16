@@ -5,7 +5,8 @@
     justify-items: center;
     align-items: center;
     padding: 8px;
-    margin-top: 32px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .mobile-modal-loading {
@@ -16,4 +17,16 @@
     align-items: center;
     justify-content: center;
     background: var(--border);
+}
+
+@media (max-height: 620px) {
+    .mobile-apps-container {
+        gap: 10px;
+    }
+
+    .mobile-apps-container .dock-button {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+    }
 }
