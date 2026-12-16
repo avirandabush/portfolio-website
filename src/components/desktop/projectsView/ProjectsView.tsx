@@ -24,7 +24,7 @@ const ProjectsView = ({ projectType, title, CellComponent }: ProjectsViewProps) 
             try {
                 const data = await fetchProjects(projectType)
                 setProjects(data)
-            } catch (err) {
+            } catch {
                 setError(`Error fetching ${title} projects`)
             } finally {
                 setLoading(false)
@@ -32,7 +32,7 @@ const ProjectsView = ({ projectType, title, CellComponent }: ProjectsViewProps) 
         }
 
         loadProjects()
-    }, [projectType])
+    }, [projectType, title])
 
     const goNext = () => {
         setCurrentIndex((prev) => (prev + 1) % projects.length)

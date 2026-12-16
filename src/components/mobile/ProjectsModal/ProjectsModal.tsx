@@ -23,7 +23,7 @@ export default function ProjectsModal({ projectType, title, CellComponent, onClo
             try {
                 const data = await fetchProjects(projectType)
                 setProjects(data)
-            } catch (err) {
+            } catch {
                 setError("Error fetching projects")
             } finally {
                 setLoading(false)
