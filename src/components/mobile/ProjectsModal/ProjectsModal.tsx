@@ -27,15 +27,17 @@ export default function ProjectsModal({ projectType, title, CellComponent, onClo
             try {
                 const data = await fetchProjects(projectType)
                 setProjects(data)
-            } catch {
-                setError("Error fetching projects")
+            } catch (loadError) {
+                console.error(`Failed to load ${title} projects from "${projectType}":`, loadError)
+                const message = loadError instanceof Error ? loadError.message : String(loadError)
+                setError(`Error fetching ${title} projects: ${message}`)
             } finally {
                 setLoading(false)
             }
         }
 
         loadProjects()
-    }, [projectType])
+    }, [projectType, title])
 
     return (
         <div className="modal-overlay" onClick={event => {

@@ -24,8 +24,10 @@ const ProjectsView = ({ projectType, title, CellComponent }: ProjectsViewProps) 
             try {
                 const data = await fetchProjects(projectType)
                 setProjects(data)
-            } catch {
-                setError(`Error fetching ${title} projects`)
+            } catch (loadError) {
+                console.error(`Failed to load ${title} projects from "${projectType}":`, loadError)
+                const message = loadError instanceof Error ? loadError.message : String(loadError)
+                setError(`Error fetching ${title} projects: ${message}`)
             } finally {
                 setLoading(false)
             }
