@@ -53,7 +53,7 @@ export default function ProjectsModal({ projectType, title, CellComponent, onClo
                     <h2 id="projects-modal-title">{title}</h2>
                     <button className="modal-close" aria-label={`Close ${title} projects`} onClick={onClose}>✕</button>
                 </div>
-                <div className="modal-body"><div className="modal-body">
+                <div className="modal-body">
                     {loading && <Loader />}
                     {error && <ErrorMessage message={error} />}
                     {!loading && !error && projects.length === 0 && <EmptyCell name={title} />}
@@ -65,8 +65,6 @@ export default function ProjectsModal({ projectType, title, CellComponent, onClo
                             ))}
                         </div>
                     )}
-                </div>
-
                 </div>
             </div>
         </div>

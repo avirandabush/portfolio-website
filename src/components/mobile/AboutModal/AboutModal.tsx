@@ -29,10 +29,8 @@ export default function AboutModal({ title, CellComponent, onClose }: AboutModal
                     <h2 id="about-modal-title">{title}</h2>
                     <button className="modal-close" aria-label="Close About" onClick={onClose}>✕</button>
                 </div>
-                <div className="modal-body"><div className="modal-body">
+                <div className="modal-body">
                     <CellComponent onClose={onClose} />
-                </div>
-
                 </div>
             </div>
         </div>
