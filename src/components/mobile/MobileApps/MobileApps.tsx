@@ -13,13 +13,9 @@ import AboutScreen from "../../../layouts/AboutScreen"
 import AboutModal from "../AboutModal/AboutModal"
 import ProjectsMobileCell from "../ProjectsMobileCell/ProjectsMobileCell"
 
-type ModalType = "projects" | "about"
-
-interface ModalState {
-    type: ModalType
-    title: string
-    projectType?: string
-}
+type ModalState =
+    | { type: "projects"; title: string; projectType: string }
+    | { type: "about"; title: string }
 
 export default function MobileApps() {
     const [modalState, setModalState] = useState<ModalState | null>(null)
@@ -69,7 +65,7 @@ export default function MobileApps() {
 
             {modalState?.type === "projects" && (
                 <ProjectsModal
-                    projectType={modalState.projectType!}
+                    projectType={modalState.projectType}
                     title={modalState.title}
                     CellComponent={ProjectsMobileCell}
                     onClose={closeModal}
