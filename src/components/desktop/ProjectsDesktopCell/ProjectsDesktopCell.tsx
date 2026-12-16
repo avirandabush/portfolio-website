@@ -7,6 +7,7 @@ import googlePlayIcon from "../../../assets/google-play.svg"
 import googlePlayLightIcon from "../../../assets/google-play-light.svg"
 import visitWebsiteIcon from "../../../assets/website-click.svg"
 import visitWebsiteLightIcon from "../../../assets/website-click-light.svg"
+import VideoPreview from "../../shared/VideoPreview/VideoPreview"
 import "./ProjectsDesktopCell.css"
 
 type ProjectsDesktopCellProps = {
@@ -18,7 +19,7 @@ const ProjectsDesktopCell = ({ project }: ProjectsDesktopCellProps) => {
         <div className={`desktop-cell-container ${project.type}`}>
             <div className="desktop-video-section">
                 <div className={`desktop-device-frame ${project.type}`}>
-                    <video src={project.videoUrl} autoPlay loop />
+                <VideoPreview src={project.videoUrl} title={project.name} />
                 </div>
             </div>
 

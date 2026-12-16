@@ -7,6 +7,7 @@ import googlePlayIcon from "../../../assets/google-play.svg"
 import googlePlayLightIcon from "../../../assets/google-play-light.svg"
 import visitWebsiteIcon from "../../../assets/website-click.svg"
 import visitWebsiteLightIcon from "../../../assets/website-click-light.svg"
+import VideoPreview from "../../shared/VideoPreview/VideoPreview"
 import "./ProjectsMobileCell.css"
 
 type ProjectsMobileCellProps = {
@@ -25,7 +26,7 @@ const ProjectsMobileCell = ({ project }: ProjectsMobileCellProps) => {
             </div>
             <div className="mobile-cell-body">
                 <div className={`mobile-device-frame ${project.type}`}>
-                    <video src={project.videoUrl} autoPlay loop />
+                    <VideoPreview src={project.videoUrl} title={project.name} />
                 </div>
                 <p className="mobile-project-description">
                     {project.description}
