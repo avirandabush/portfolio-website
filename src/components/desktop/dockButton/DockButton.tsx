@@ -10,8 +10,8 @@ type DockButtonProps = {
 const DockButton = ({ icon, alt, isActive, onClick }: DockButtonProps) => {
     return (
         <div className="dock-button-wrapper">
-            <button className="dock-button" onClick={onClick}>
-                <img src={icon} alt={alt} />
+            <button className="dock-button" aria-label={alt} aria-pressed={isActive} onClick={onClick}>
+                <img src={icon} alt="" />
             </button>
             {isActive && <div className="dock-indicator" />}
         </div>

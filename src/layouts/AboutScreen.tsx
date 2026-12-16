@@ -57,39 +57,44 @@ const AboutScreen = ({ onClose }: AboutScreenProps) => {
                     <div className={`terminal-window ${windowState}`}>
                         <div className="terminal-header">
                             <div className="terminal-buttons">
-                                <div
+                                <button
                                     className="terminal-button close"
-                                    onClick={() => onClose()}
-                                ></div>
-                                <div
+                                    aria-label="Close About"
+                                    onClick={onClose}
+                                />
+                                <button
                                     className="terminal-button minimize"
+                                    aria-label="Minimize About"
                                     onClick={() => setWindowState("minimized")}
-                                ></div>
-                                <div
+                                />
+                                <button
                                     className="terminal-button maximize"
+                                    aria-label={windowState === "maximized" ? "Restore About window" : "Maximize About window"}
                                     onClick={() =>
                                         setWindowState(
                                             windowState === "maximized" ? "normal" : "maximized"
                                         )
                                     }
-                                ></div>
+                                />
                             </div>
                             <div className="terminal-title">About Me</div>
                         </div>
                         <div className="terminal-content">{aboutText}</div>
                     </div>
                     {isCountdownVisible && windowState === "minimized" && (
-                        <div
+                        <button
+                            type="button"
                             className="minimized-bar"
+                            aria-label={`Restore About window, returning in ${countdown} seconds`}
                             onClick={() => {
                                 setIsCountdownVisible(true)
                                 setWindowState("normal")
                             }}
                         >
-                            <p>
+                            <span>
                                 Be back in <span>{countdown}...</span>
-                            </p>
-                        </div>
+                            </span>
+                        </button>
                     )}
                 </>
             )}

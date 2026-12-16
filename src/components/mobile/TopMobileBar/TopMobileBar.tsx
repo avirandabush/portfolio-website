@@ -10,11 +10,13 @@ export default function TopMobileBar({ onNavigate }: TopMobileBarProps) {
     return (
         <div className="bar-container">
             <div className="left">
-                <img
-                    src={homeIcon}
-                    alt="Home"
+                <button
+                    className="home-button"
+                    aria-label="Home"
                     onClick={() => onNavigate(Screen.Home)}
-                />
+                >
+                    <img src={homeIcon} alt="" />
+                </button>
             </div>
             <div className="center">
                 Portfolio

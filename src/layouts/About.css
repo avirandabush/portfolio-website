@@ -56,6 +56,9 @@
     width: 13px;
     height: 13px;
     border-radius: 50%;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
 }
 
 .terminal-button.close {
@@ -96,6 +99,8 @@
     box-shadow: 0 4px 12px var(--shadow);
     cursor: pointer;
     font-size: 18px;
+    border: 0;
+    font-family: inherit;
 }
 
 .about-container.mobile {

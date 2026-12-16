@@ -9,10 +9,16 @@
     box-sizing: border-box;
 }
 
+.bar-container .home-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
 .bar-container .left img {
     width: 18px;
     height: 18px;
-    cursor: pointer;
 }
 
 .bar-container .center {

@@ -32,12 +32,14 @@ export default function TopContactBar({ onNavigate }: TopContactBarProps) {
     return (
         <div className="top-bar">
             <div className="left">
-                <img src={homeIcon} alt="Home" onClick={() => onNavigate(Screen.Home)} />
+                <button className="icon-button" aria-label="Home" onClick={() => onNavigate(Screen.Home)}>
+                    <img src={homeIcon} alt="" />
+                </button>
             </div>
             <div className="right wave-icons">
-                <img src={mailIcon} alt="Email" onClick={handleMailClick} />
-                <img src={whatsappIcon} alt="WhatsApp" onClick={handleWhatsAppClick} />
-                <img src={phoneIcon} alt="Phone" onClick={handlePhoneClick} />
+                <button className="icon-button" aria-label="Email" onClick={handleMailClick}><img src={mailIcon} alt="" /></button>
+                <button className="icon-button" aria-label="WhatsApp" onClick={handleWhatsAppClick}><img src={whatsappIcon} alt="" /></button>
+                <button className="icon-button" aria-label="Phone" onClick={handlePhoneClick}><img src={phoneIcon} alt="" /></button>
             </div>
 
             {showPhonePopup && (

@@ -6,10 +6,16 @@
     align-items: flex-start;
 }
 
+.top-bar .icon-button {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
 .top-bar img {
     width: 32px;
     height: 30px;
-    cursor: pointer;
 }
 
 .top-bar .left img {
@@ -27,15 +33,15 @@
     animation: wave 3s infinite ease-in-out;
 }
 
-.wave-icons img:nth-child(1) {
+.wave-icons .icon-button:nth-child(1) img {
     animation-delay: 0s;
 }
 
-.wave-icons img:nth-child(2) {
+.wave-icons .icon-button:nth-child(2) img {
     animation-delay: 0.2s;
 }
 
-.wave-icons img:nth-child(3) {
+.wave-icons .icon-button:nth-child(3) img {
     animation-delay: 0.4s;
 }
 
