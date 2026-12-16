@@ -1,5 +1,5 @@
 import { useState, useEffect, type ComponentType } from "react"
-import { fetchProjects } from "../../../utils/ProjectsServise"
+import { fetchProjects } from "../../../utils/ProjectsService"
 import type { Project } from "../../../types/Project"
 import next from "../../../assets/next-arrow.svg"
 import Loader from "../../shared/Loader"

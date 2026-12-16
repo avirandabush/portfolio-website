@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import "./ProjectsModal.css";
 import type { Project } from "../../../types/Project";
-import { fetchProjects } from "../../../utils/ProjectsServise";
+import { fetchProjects } from "../../../utils/ProjectsService";
 import Loader from "../../shared/Loader";
 import EmptyCell from "../../shared/EmptyCell";
 import ErrorMessage from "../../shared/ErrorMessage";
